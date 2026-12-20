@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-brand: "Cormorant Garamond", "Amiri", Georgia, serif;
+  --color-canvas: #f8f7f5;
+  --color-surface: #eceae6;
+  --color-ink: #181716;
+  --color-muted: #66625c;
+  --color-line: #e2dfd9;
+  --color-garnet: #6e2b38;
+  --color-garnet-hover: #57202b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
